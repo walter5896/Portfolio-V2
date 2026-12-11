@@ -52,7 +52,7 @@ function Improvements() {
         "Implemented Stripe checkout for secure payment processing",
         "Created protected Netlify functions to generate checkout sessions without exposing sensitive credentials to the client",
         "Added success and cancel flows so users receive clear post-transaction feedback",
-        "Connected successful purchases to bonus-vote fulfillment logic through webhook-driven backend processing",
+        "Implemented webhook-driven processing for order records, vote rewards and purchase-linked access; checkout was functionally validated using Stripe test mode",
       ],
       file: "shop.js + create-checkout-session.js + stripe-webhook.js",
     },
@@ -91,9 +91,9 @@ function Improvements() {
       summary:
         "The team page had inherited logic from parts of the application where it no longer belonged. Simplifying that page reduced noise and removed fragile code that did not support the actual content strategy.",
       changes: [
-        "Rebuilt the page as a clean static team presentation with role, bio, photo, and social links",
+        "Initially simplified the team presentation around role, bio, photo and social links",
         "Removed legacy story, vote, and save logic that was producing unnecessary errors",
-        "Left the structure open for future database-driven rendering if the client later wants to manage team content dynamically",
+        "Later expanded the team area into client-managed dynamic content",
       ],
       file: "team/index.html",
     },
@@ -109,6 +109,14 @@ function Improvements() {
         "Improved UI refresh behavior so user actions feel more immediate and consistent",
       ],
       file: "profile.js",
+    },
+    {
+      title: "Publishing and digital access",
+      icon: FileText,
+      color: "pink",
+      summary: "The original concept-voting site grew into a publishing platform with a distinction between story status, production stage and reader access.",
+      changes: ["Added story pages and preview configuration", "Modeled purchased digital and bundle access separately from saved stories", "Added persistent reading progress and product-to-story relationships", "Expanded administrative tools for homepage content, team content, products and orders"],
+      file: "Supabase schema + story and reader modules",
     },
   ];
 

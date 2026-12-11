@@ -102,6 +102,7 @@ function TechStack() {
     },
   ];
 
+  // Operational services are separate from the application's runtime stack.
   const currentStatus = [
     {
       title: "Admin Panel",
@@ -116,7 +117,7 @@ function TechStack() {
     {
       title: "Commerce Integration",
       description:
-        "Stripe purchases successfully connect merchandise sales to bonus vote rewards",
+        "Checkout was validated in the Stripe test environment; webhook logic links purchases, order records, bonus votes and digital access.",
     },
     {
       title: "Authentication",
@@ -136,9 +137,9 @@ function TechStack() {
   ];
 
   const nextPhase = [
-    "Refine UI/UX polish across public-facing pages",
-    "Expand order fulfillment planning for physical merchandise delivery",
-    "Create stronger client handoff documentation and admin training materials",
+    "Support ongoing client-owned payment configuration and service maintenance as needed",
+    "Evaluate shipping and fulfillment automation when business volume warrants it",
+    "Maintain the delivered handoff guide as infrastructure and workflows change",
     "Add more robust reporting for platform activity and voting behavior",
     "Improve loading, messaging, and edge-case error states across the app",
     "Continue simplifying cross-page state behavior as the system grows",
@@ -247,7 +248,7 @@ function TechStack() {
               Current Status
             </h2>
             <p className="text-green-200">
-              Core systems are functional, connected, and production-oriented
+              Delivered July 2026 · Completed commercial engagement
             </p>
           </div>
         </div>
@@ -270,7 +271,7 @@ function TechStack() {
         </div>
       </div>
 
-      {/* Next Phase */}
+      {/* Post-handoff opportunities */}
       <div className="bg-slate-900/50 border border-purple-500/20 rounded-2xl p-8 md:p-12 backdrop-blur-sm mb-12">
         <div className="flex items-start gap-4 mb-6">
           <div className="w-12 h-12 bg-purple-500/20 rounded-lg flex items-center justify-center flex-shrink-0">
@@ -278,7 +279,7 @@ function TechStack() {
           </div>
           <div>
             <h2 className="text-3xl font-bold text-white mb-2">
-              Next Phase
+              Post-handoff opportunities
             </h2>
             <p className="text-purple-200">
               Future-facing refinements beyond the core implementation
@@ -334,7 +335,7 @@ function TechStack() {
                 </span>{" "}
                 created a system that is not just visually functional, but
                 operationally realistic. The stack supports secure workflows,
-                modular development, and future client ownership.
+                modular development, and client ownership at handoff.
               </p>
 
               <p>
@@ -342,7 +343,7 @@ function TechStack() {
                 because they were available, but because they supported the
                 project’s actual needs: structured voting logic, role-based
                 permissions, secure checkout processing, and a maintainable path
-                toward launch and handoff.
+                through deployment and handoff.
               </p>
             </div>
           </div>

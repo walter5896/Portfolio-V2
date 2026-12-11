@@ -12,112 +12,35 @@ import {
 function Handoff() {
   const handoffAreas = [
     {
-      icon: Server,
-      title: "Hosting & Deployment Transfer",
-      label: "Netlify",
-      color: "purple",
-      description:
-        "The application is currently structured to be transferred into a client-owned hosting environment without requiring a rebuild. Netlify would remain the deployment layer, but ownership, environment variables, and production settings would be moved into the client’s account as part of launch preparation.",
-      bullets: [
-        "Transfer site ownership or recreate the project inside a client-owned Netlify account",
-        "Reconfigure production environment variables securely during transfer",
-        "Confirm deployed functions, redirects, and build settings in the new environment",
-        "Preserve separation between public client code and protected backend logic",
-      ],
+      icon: Server, title: "Hosting and custom domain", label: "Netlify · Namecheap", color: "purple",
+      description: "The website was delivered on the client's custom domain. Deployment configuration and environment settings had to be coordinated with the hosting transfer.",
+      bullets: ["Client-controlled hosting and domain setup", "Deployment and serverless configuration reviewed during the transition", "Domain and business email treated as separate operational services"],
     },
     {
-      icon: Database,
-      title: "Backend Ownership Transition",
-      label: "Supabase",
-      color: "pink",
-      description:
-        "Because Supabase handles authentication, relational data, storage, and security policies, the long-term success of the project depends on the client owning backend access. The handoff plan includes transitioning operational control while preserving the application’s data model and role-based protections.",
-      bullets: [
-        "Move the project into a client-controlled Supabase workspace or document equivalent migration steps",
-        "Transfer access to authentication, database tables, storage buckets, and policies",
-        "Review Row-Level Security and admin permissions with the client before launch",
-        "Rotate sensitive keys as part of final production handoff",
-      ],
+      icon: Database, title: "Backend and administration", label: "Supabase", color: "pink",
+      description: "The handoff included the database and client admin access so content and account workflows could be operated without direct developer intervention.",
+      bullets: ["Authentication, relational data and media storage", "Client admin access for content and product operations", "Operational responsibilities documented in the handoff guide"],
     },
     {
-      icon: CreditCard,
-      title: "Payment Account Transfer",
-      label: "Stripe",
-      color: "purple",
-      description:
-        "The Stripe integration is already functional from a development standpoint, but live operation requires the client’s business account to be the source of truth. That means payment ownership, webhook configuration, and checkout credentials need to be tied directly to the client rather than the development environment.",
-      bullets: [
-        "Connect checkout and webhook logic to a client-owned Stripe account",
-        "Replace development credentials with production keys in the deployment environment",
-        "Re-register webhook endpoints for the client’s live configuration",
-        "Verify that successful purchases continue to trigger bonus vote fulfillment correctly",
-      ],
+      icon: CreditCard, title: "Payment integration", label: "Integration delivered", color: "purple",
+      description: "The payment integration was completed and validated in Stripe’s test environment. Production activation was left to the client through their own payment credentials and account configuration.",
+      bullets: ["Product creation through the site's admin interface", "Test checkout and return flow", "Client-owned production credentials and account activation guidance"],
     },
     {
-      icon: ShieldCheck,
-      title: "Security & Credential Finalization",
-      label: "Launch Readiness",
-      color: "pink",
-      description:
-        "A major part of handoff is not just giving the client access, but doing it safely. The platform was built so sensitive operations stay protected behind environment variables and serverless functions, which makes ownership transfer more manageable and reduces the risk of exposing private credentials in the frontend.",
-      bullets: [
-        "Audit all environment variables before launch",
-        "Remove or replace any development-only secrets or test credentials",
-        "Verify that no privileged keys are exposed to public client code",
-        "Re-test critical serverless workflows after key rotation",
-      ],
+      icon: ShieldCheck, title: "Configuration and ongoing ownership", label: "Operational security", color: "pink",
+      description: "The handoff guide covered secure configuration, maintenance, troubleshooting and the connected service accounts. Sensitive configuration values are intentionally excluded from this portfolio.",
+      bullets: ["Keep privileged credentials in service dashboards", "Review access and service limits as needs change", "Re-test critical workflows after configuration changes"],
     },
   ];
-
   const operations = [
-    {
-      icon: ClipboardList,
-      title: "Admin Readiness",
-      description:
-        "The admin panel was built specifically to reduce dependency on direct code changes after launch. The client can already manage stories, products, users, vote balances, and voting rounds through the interface, which makes the platform more realistic as a handoff-ready system rather than a developer-only prototype.",
-    },
-    {
-      icon: BookOpen,
-      title: "Documentation & Training",
-      description:
-        "A proper handoff would include a walkthrough of the admin workflow, account ownership, and deployment structure. This ensures the client understands how to manage content, what services power the application, and when technical support may still be needed after launch.",
-    },
-    {
-      icon: Package,
-      title: "Order Fulfillment Planning",
-      description:
-        "While the platform already supports checkout and bonus vote fulfillment, physical merchandise fulfillment still requires an operational decision. At the current stage, the technical purchase flow is complete, but the delivery workflow for physical products needs to be defined with the client before a full public launch.",
-    },
+    { icon: ClipboardList, title: "Client-managed content", description: "The admin interface supports stories, story pages, homepage and team content, products, users, vote balances, voting rounds and orders." },
+    { icon: BookOpen, title: "Documentation delivered", description: "I sent the client a handoff guide on July 9, 2026 covering ownership, service responsibilities, costs, limitations, admin operations and maintenance." },
+    { icon: Package, title: "Order operations", description: "The platform includes order records and administrative status tracking. Actual shipping and physical fulfillment remain business responsibilities, with automation a possible future enhancement." },
   ];
-
   const fulfillmentOptions = [
-    {
-      title: "Manual Fulfillment",
-      subtitle: "Best short-term launch option",
-      points: [
-        "Client receives order details and fulfills products manually",
-        "Lowest setup complexity and easiest path to launch",
-        "Works well while order volume is still small",
-      ],
-    },
-    {
-      title: "Third-Party Fulfillment",
-      subtitle: "Best medium-term scaling option",
-      points: [
-        "Connect product orders to an external shipping or print-on-demand provider",
-        "Reduces manual workload for the client",
-        "Would require additional integration and workflow testing",
-      ],
-    },
-    {
-      title: "Custom Internal Order System",
-      subtitle: "Best long-term control option",
-      points: [
-        "Track fulfillment status directly inside the platform",
-        "Creates more operational visibility for the client",
-        "Requires additional development beyond the current implementation",
-      ],
-    },
+    { title: "Manual fulfillment", subtitle: "Existing operational path", points: ["Review order details in the admin interface", "Coordinate physical shipping outside the website", "Maintain order status as items are fulfilled"] },
+    { title: "Third-party fulfillment", subtitle: "Potential future extension", points: ["Integrate a shipping or print-on-demand provider", "Evaluate operational costs and reliability", "Validate the integration before use with real orders"] },
+    { title: "Expanded order tooling", subtitle: "Potential future extension", points: ["Extend existing order status tracking", "Add reporting and operational visibility", "Improve reconciliation and exception handling"] },
   ];
 
   return (
@@ -126,18 +49,16 @@ function Handoff() {
       <div className="text-center mb-16">
         <div className="inline-block bg-purple-500/10 border border-purple-500/30 rounded-full px-6 py-2 mb-6">
           <span className="text-purple-300 text-sm font-medium">
-            Launch Readiness
+            Delivered · July 2026
           </span>
         </div>
 
         <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
-          Handoff & Launch Planning
+          Delivery & Client Handoff
         </h1>
 
         <p className="text-xl text-slate-300 max-w-3xl mx-auto">
-          Beyond building the product, this phase considers what happens when
-          the platform is transferred to the client and prepared for real-world
-          operation.
+          A paid commercial engagement completed with a custom-domain deployment, client-controlled infrastructure, and operational documentation.
         </p>
       </div>
 
@@ -153,14 +74,7 @@ function Handoff() {
               Why Handoff Matters
             </h2>
             <p className="text-slate-300 leading-relaxed">
-              CelestialComics was not treated as a one-off school build. From an
-              architectural standpoint, it was developed with the expectation
-              that ownership would eventually shift to the client. That means
-              launch readiness is not only about code quality, but also about
-              account ownership, security, documentation, and operational
-              planning. The goal of this phase is to make the platform
-              manageable after development rather than leaving the client
-              dependent on the original build environment.
+              My first freelance engagement went beyond building an application. I guided the client through the transition from development to ownership, including hosting, domain, database access and payment integration. The project was paid in full, and the client received the handoff guide on July 9, 2026. I continued to help with post-delivery service questions.
             </p>
           </div>
         </div>
@@ -274,12 +188,7 @@ function Handoff() {
         </h2>
 
         <p className="text-slate-200 leading-relaxed mb-8 max-w-4xl">
-          The technical commerce layer is already in place: users can purchase
-          merchandise, checkout through Stripe, and automatically receive bonus
-          votes after successful payment. What remains unresolved is the
-          physical fulfillment model. That is not a code failure—it is a
-          business and operations decision that needs to be finalized before the
-          platform transitions into a fully live client-managed product.
+          The order model includes status tracking and fulfillment information. Physical shipping is distinct from digital access and payment processing. The following options describe operational paths and possible future extensions.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -311,35 +220,12 @@ function Handoff() {
       {/* Recommendation */}
       <div className="bg-slate-900/50 border border-purple-500/20 rounded-2xl p-8 md:p-12 backdrop-blur-sm">
         <h2 className="text-3xl font-bold text-white mb-6">
-          Recommended Next Phase
+          Delivery outcome & ongoing ownership
         </h2>
-
         <div className="space-y-4 text-slate-300 leading-relaxed">
-          <p>
-            The strongest short-term path would be to launch with
-            <span className="text-purple-400 font-medium">
-              {" "}client-owned accounts, documented admin workflows, and manual
-              order fulfillment
-            </span>
-            . That would allow the platform to become operational without
-            delaying launch for a more advanced logistics build.
-          </p>
-
-          <p>
-            From there, the next technical phase could focus on expanding
-            operational support rather than rebuilding core functionality. That
-            may include fulfillment automation, improved reporting, or a more
-            formal maintenance workflow after handoff.
-          </p>
-
-          <p>
-            In other words, the application itself is already capable of
-            supporting launch. The remaining work is primarily about
-            <span className="text-purple-400 font-medium">
-              {" "}ownership transfer, documentation, and real-world operations
-            </span>
-            .
-          </p>
+          <p>The project was delivered and paid in full. The client received documentation and expressed interest in future work. Commercial terms and private correspondence are omitted.</p>
+          <p>The Stripe integration was delivered and functionally validated in the test environment. The client retained responsibility for production account activation and credentials.</p>
+          <p>Ongoing hosting, service subscriptions and content maintenance became client responsibilities after handoff. Future enhancements could include fulfillment automation, expanded reporting and formal regression testing.</p>
         </div>
       </div>
     </div>

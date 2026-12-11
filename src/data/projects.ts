@@ -28,12 +28,12 @@ export const projects: Project[] = [
   {
     id: "celestial-comics",
     title: "CelestialComics",
-    subtitle: "Freelance Full-Stack Project",
+    subtitle: "Delivered Freelance Full-Stack Platform",
     description:
-      "An interactive comic book voting platform and e-commerce experience built around storytelling, user engagement, and a custom full-stack workflow.",
+      "A delivered commercial platform combining reader voting, comic publishing, digital access, e-commerce, and client-managed administration.",
     category: "Software Engineering",
     status: "Delivered",
-    tags: ["Full-Stack", "Interactive UX", "E-Commerce", "Case Study"],
+    tags: ["JavaScript", "Supabase", "PostgreSQL", "Netlify Functions", "Stripe"],
     path: "/projects/celestial-comics",
     accent: "from-fuchsia-500 to-violet-500",
     featured: true,
