@@ -51,6 +51,19 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    id: "club-ability",
+    title: "Club Ability",
+    subtitle: "Collaborative UI/UX & Front-End Development",
+    description:
+      "A bilingual, responsive website redesign prototype for a technology education organization, combining collaborative interface design with independently implemented React front-end development.",
+    category: "UI/UX & Web Development",
+    status: "Completed",
+    tags: ["React", "TypeScript", "UI/UX", "Internationalization", "CSS", "React Router"],
+    path: "/projects/club-ability",
+    accent: "from-cyan-500 to-sky-500",
+    featured: true,
+  },
+  {
     id: "weather-app",
     title: "Weather App",
     subtitle: "Front-End Development Project",

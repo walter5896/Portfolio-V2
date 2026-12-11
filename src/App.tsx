@@ -19,6 +19,7 @@ import WeatherApp from "./pages/case-studies/WeatherApp";
 import PivotPointAI from "./pages/case-studies/PivotPointAI";
 import CelestialComics from "./pages/case-studies/CelestialComics";
 import VerifiedSnapshotRecovery from "./pages/case-studies/VerifiedSnapshotRecovery";
+import ClubAbility from "./pages/case-studies/ClubAbility";
 
 import Overview from "./components/celestial-comics/Overview";
 import Architecture from "./components/celestial-comics/Architecture";
@@ -56,6 +57,7 @@ function AppLayout() {
         <Route path="/contact" element={<Contact />} />
 
         <Route path="/projects/verified-snapshot-recovery" element={<VerifiedSnapshotRecovery />} />
+        <Route path="/projects/club-ability" element={<ClubAbility />} />
         <Route path="/projects/earthmark" element={<Earthmark />} />
         <Route path="/projects/weather-app" element={<WeatherApp />} />
         <Route path="/projects/pivot-point-ai" element={<PivotPointAI />} />
