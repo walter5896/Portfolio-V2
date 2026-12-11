@@ -1,30 +1,7 @@
 import { Link } from "react-router-dom";
+import { featuredProjects } from "../data/projects";
 
 function Home() {
-  const featuredProjects = [
-    {
-      title: "CelestialComics",
-      description:
-        "A freelance full-stack interactive comic voting platform and e-commerce experience built around storytelling, user engagement, and custom functionality.",
-      path: "/projects/celestial-comics",
-      accent: "from-fuchsia-500 to-violet-500",
-    },
-    {
-      title: "Weather App",
-      description:
-        "A responsive weather application using live API data, dynamic DOM updates, and local storage for a clean user-focused experience.",
-      path: "/projects/weather-app",
-      accent: "from-sky-500 to-cyan-500",
-    },
-    {
-      title: "Earthmark Studios",
-      description:
-        "A polished case study in front-end development, accessibility, multimedia storytelling, and responsive design.",
-      path: "/projects/earthmark",
-      accent: "from-emerald-500 to-teal-500",
-    },
-  ];
-
   const coreFocus = [
     "Front-End Development",
     "Responsive Web Design",
@@ -238,7 +215,7 @@ function Home() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {featuredProjects.map((project) => (
             <article
-              key={project.title}
+              key={project.id}
               className="overflow-hidden rounded-3xl border border-white/10 bg-white/5 backdrop-blur-sm shadow-2xl"
             >
               <div className={`h-1 w-full bg-gradient-to-r ${project.accent}`} />

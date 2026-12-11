@@ -1,0 +1,82 @@
+// Single source of truth for portfolio project listings.
+export type ProjectCategory =
+  | "Software Engineering"
+  | "Systems & Infrastructure"
+  | "UI/UX & Web Development"
+  | "AI & Product Research";
+
+export type ProjectStatus =
+  | "Delivered"
+  | "Completed"
+  | "Partially developed"
+  | "Research & planning";
+
+export interface Project {
+  id: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  category: ProjectCategory;
+  status: ProjectStatus;
+  tags: string[];
+  path: string;
+  accent: string;
+  featured: boolean;
+}
+
+export const projects: Project[] = [
+  {
+    id: "celestial-comics",
+    title: "CelestialComics",
+    subtitle: "Freelance Full-Stack Project",
+    description:
+      "An interactive comic book voting platform and e-commerce experience built around storytelling, user engagement, and a custom full-stack workflow.",
+    category: "Software Engineering",
+    status: "Delivered",
+    tags: ["Full-Stack", "Interactive UX", "E-Commerce", "Case Study"],
+    path: "/projects/celestial-comics",
+    accent: "from-fuchsia-500 to-violet-500",
+    featured: true,
+  },
+  {
+    id: "weather-app",
+    title: "Weather App",
+    subtitle: "Front-End Development Project",
+    description:
+      "A responsive weather application that fetches live data through the OpenWeatherMap API, stores ZIP code preferences locally, and updates content dynamically.",
+    category: "UI/UX & Web Development",
+    status: "Completed",
+    tags: ["JavaScript", "API Integration", "Responsive Design", "Netlify"],
+    path: "/projects/weather-app",
+    accent: "from-sky-500 to-cyan-500",
+    featured: true,
+  },
+  {
+    id: "earthmark",
+    title: "Earthmark Studios",
+    subtitle: "Web Design & Development Project",
+    description:
+      "A responsive architecture portfolio website focused on multimedia storytelling, art direction, accessibility, and polished front-end presentation.",
+    category: "UI/UX & Web Development",
+    status: "Completed",
+    tags: ["SCSS", "Accessibility", "Responsive Design", "Multimedia"],
+    path: "/projects/earthmark",
+    accent: "from-emerald-500 to-teal-500",
+    featured: true,
+  },
+  {
+    id: "pivot-point-ai",
+    title: "PivotPoint AI",
+    subtitle: "Feasibility Analysis Case Study",
+    description:
+      "A business and product feasibility case study exploring AI coaching for small businesses through research, validation, strategy, and technical planning.",
+    category: "AI & Product Research",
+    status: "Completed",
+    tags: ["Research", "Validation", "Business Model", "Strategy"],
+    path: "/projects/pivot-point-ai",
+    accent: "from-amber-500 to-orange-500",
+    featured: false,
+  },
+];
+
+export const featuredProjects = projects.filter((project) => project.featured);

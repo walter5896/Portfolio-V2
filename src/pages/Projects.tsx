@@ -1,45 +1,7 @@
 import { Link } from "react-router-dom";
+import { projects } from "../data/projects";
 
 function Projects() {
-  const projects = [
-    {
-      title: "CelestialComics",
-      subtitle: "Freelance Full-Stack Project",
-      description:
-        "An interactive comic book voting platform and e-commerce experience built around storytelling, user engagement, and a custom full-stack workflow.",
-      tags: ["Full-Stack", "Interactive UX", "E-Commerce", "Case Study"],
-      path: "/projects/celestial-comics",
-      accent: "from-fuchsia-500 to-violet-500",
-    },
-    {
-      title: "Weather App",
-      subtitle: "Front-End Development Project",
-      description:
-        "A responsive weather application that fetches live data through the OpenWeatherMap API, stores ZIP code preferences locally, and updates content dynamically.",
-      tags: ["JavaScript", "API Integration", "Responsive Design", "Netlify"],
-      path: "/projects/weather-app",
-      accent: "from-sky-500 to-cyan-500",
-    },
-    {
-      title: "Earthmark Studios",
-      subtitle: "Web Design & Development Project",
-      description:
-        "A responsive architecture portfolio website focused on multimedia storytelling, art direction, accessibility, and polished front-end presentation.",
-      tags: ["SCSS", "Accessibility", "Responsive Design", "Multimedia"],
-      path: "/projects/earthmark",
-      accent: "from-emerald-500 to-teal-500",
-    },
-    {
-      title: "PivotPoint AI",
-      subtitle: "Feasibility Analysis Case Study",
-      description:
-        "A business and product feasibility case study exploring AI coaching for small businesses through research, validation, strategy, and technical planning.",
-      tags: ["Research", "Validation", "Business Model", "Strategy"],
-      path: "/projects/pivot-point-ai",
-      accent: "from-amber-500 to-orange-500",
-    },
-  ];
-
   return (
     <main className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-black text-white">
       <section className="max-w-7xl mx-auto px-6 py-20">
@@ -62,7 +24,7 @@ function Projects() {
         <section className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {projects.map((project, index) => (
             <article
-              key={project.title}
+              key={project.id}
               className="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/5 backdrop-blur-sm shadow-2xl transition-all duration-300 hover:-translate-y-1 hover:border-white/20"
             >
               <div
@@ -72,7 +34,7 @@ function Projects() {
               <div className="p-8 md:p-9">
                 <div className="flex items-center justify-between gap-4 mb-6">
                   <span className="text-sm font-medium text-slate-400">
-                    0{index + 1}
+                    {String(index + 1).padStart(2, "0")}
                   </span>
 
                   <span
