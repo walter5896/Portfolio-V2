@@ -103,6 +103,19 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    id: "ai-academic-workspace",
+    title: "AI Academic Workspace",
+    subtitle: "Persistent Context & AI Continuity Research",
+    description:
+      "An independent research proposal exploring inspectable workspace memory, user-reviewed conversation handoffs, context health and measurable continuity across academic and software development workflows.",
+    category: "AI & Product Research",
+    status: "Research & planning",
+    tags: ["Context Engineering", "React", "FastAPI (planned)", "SQLite (planned)", "Ollama (planned)", "Evaluation"],
+    path: "/projects/ai-academic-workspace",
+    accent: "from-violet-500 to-sky-500",
+    featured: true,
+  },
+  {
     id: "weather-app",
     title: "Weather App",
     subtitle: "Front-End Development Project",

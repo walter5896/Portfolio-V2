@@ -23,6 +23,7 @@ import ClubAbility from "./pages/case-studies/ClubAbility";
 import InfernalArena from "./pages/case-studies/InfernalArena";
 import WhitestoneDistribution from "./pages/case-studies/WhitestoneDistribution";
 import LocalizedAIInfrastructure from "./pages/case-studies/LocalizedAIInfrastructure";
+import AIAcademicWorkspace from "./pages/case-studies/AIAcademicWorkspace";
 
 import Overview from "./components/celestial-comics/Overview";
 import Architecture from "./components/celestial-comics/Architecture";
@@ -64,6 +65,7 @@ function AppLayout() {
         <Route path="/projects/infernal-arena" element={<InfernalArena />} />
         <Route path="/projects/whitestone-distribution" element={<WhitestoneDistribution />} />
         <Route path="/projects/localized-ai-infrastructure" element={<LocalizedAIInfrastructure />} />
+        <Route path="/projects/ai-academic-workspace" element={<AIAcademicWorkspace />} />
         <Route path="/projects/earthmark" element={<Earthmark />} />
         <Route path="/projects/weather-app" element={<WeatherApp />} />
         <Route path="/projects/pivot-point-ai" element={<PivotPointAI />} />
