@@ -64,6 +64,19 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    id: "infernal-arena",
+    title: "Infernal Arena",
+    subtitle: "Python RPG · The Alchemist's Ascension",
+    description:
+      "A turn-based dark fantasy role-playing game with modular combat, character progression, a merchant economy, status effects and persistent JSON saves.",
+    category: "Software Engineering",
+    status: "Completed",
+    tags: ["Python", "Modular Architecture", "Game Logic", "JSON", "Testing"],
+    path: "/projects/infernal-arena",
+    accent: "from-red-500 to-amber-500",
+    featured: true,
+  },
+  {
     id: "weather-app",
     title: "Weather App",
     subtitle: "Front-End Development Project",
