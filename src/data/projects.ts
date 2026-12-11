@@ -90,6 +90,19 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    id: "localized-ai-infrastructure",
+    title: "Localized AI Infrastructure",
+    subtitle: "RAG Governance & Evaluation Research",
+    description:
+      "A proposed governance, source-curation and evaluation framework for a localized academic AI system, focused on authoritative retrieval, access boundaries and grounded answers.",
+    category: "AI & Product Research",
+    status: "Research & planning",
+    tags: ["RAG", "Data Governance", "LanceDB (proposed)", "Access Control", "Evaluation"],
+    path: "/projects/localized-ai-infrastructure",
+    accent: "from-indigo-500 to-violet-500",
+    featured: true,
+  },
+  {
     id: "weather-app",
     title: "Weather App",
     subtitle: "Front-End Development Project",
