@@ -77,6 +77,19 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    id: "whitestone-distribution",
+    title: "Whitestone Distribution",
+    subtitle: "Commercial Consultation & Full-Stack Development",
+    description:
+      "A partially developed stone distribution platform connecting public slab discovery, fabricator inquiries, and administrative inventory management through a React and Supabase application.",
+    category: "Software Engineering",
+    status: "Partially developed",
+    tags: ["React", "TypeScript", "Supabase", "Inventory", "Authentication", "Netlify"],
+    path: "/projects/whitestone-distribution",
+    accent: "from-stone-500 to-amber-500",
+    featured: true,
+  },
+  {
     id: "weather-app",
     title: "Weather App",
     subtitle: "Front-End Development Project",
