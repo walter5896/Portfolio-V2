@@ -39,6 +39,18 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    id: "verified-snapshot-recovery",
+    title: "Verified Snapshot Recovery",
+    subtitle: "Linux Systems Engineering Project",
+    description: "An automated Linux backup engine and interactive recovery console with staged synchronization, historical snapshots, file locking, and SHA-256 verification.",
+    category: "Systems & Infrastructure",
+    status: "Completed",
+    tags: ["Linux", "Bash", "SSH", "rsync", "SHA-256", "cron"],
+    path: "/projects/verified-snapshot-recovery",
+    accent: "from-emerald-500 to-teal-500",
+    featured: true,
+  },
+  {
     id: "weather-app",
     title: "Weather App",
     subtitle: "Front-End Development Project",
