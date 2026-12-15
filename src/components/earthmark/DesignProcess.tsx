@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import imgResponsiveArt from "../../assets/earthmark/earthmark-art-direction.png";
 
 export default function DesignProcess() {
@@ -80,7 +81,7 @@ export default function DesignProcess() {
                     },
                   ].map((item) => (
                     <li key={item.file} className="flex items-start">
-                      <span className="text-[#9ccff2] mr-3 font-bold">→</span>
+                      <ArrowRight size={18} aria-hidden="true" className="text-[#9ccff2] mr-3 mt-1 shrink-0"/>
                       <span className="font-['Roboto',sans-serif] text-lg text-white">
                         <span className="font-bold">{item.file}</span> — {item.desc}
                       </span>

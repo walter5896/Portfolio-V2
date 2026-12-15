@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ArrowLeft } from "lucide-react";
 
 const sections = [
   { id: "hero", label: "Overview" },
@@ -66,7 +66,7 @@ export default function Navigation() {
               to="/projects"
               className="hidden sm:inline text-sm text-gray-600 hover:text-black transition-colors whitespace-nowrap"
             >
-              ← Back to Projects
+              <ArrowLeft size={14} aria-hidden="true" className="inline-block shrink-0 align-middle mr-1"/> Back to Projects
             </Link>
 
             <button
@@ -110,7 +110,7 @@ export default function Navigation() {
                 className="px-4 py-3 rounded-lg hover:bg-gray-100 text-gray-700"
                 onClick={() => setMobileMenuOpen(false)}
               >
-                ← Back to Projects
+                <ArrowLeft size={14} aria-hidden="true" className="inline-block shrink-0 align-middle mr-1"/> Back to Projects
               </Link>
 
               {sections.map((section) => (

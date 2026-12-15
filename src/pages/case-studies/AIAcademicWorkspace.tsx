@@ -1,3 +1,4 @@
+import { ArrowDown } from "lucide-react";
 import { useState } from "react";
 import CaseStudyLayout from "../../components/case-study/CaseStudyLayout";
 import { projects } from "../../data/projects";
@@ -86,14 +87,14 @@ export default function AIAcademicWorkspace() {
           <p>The Workspace abstraction is intended to support both courses and software projects. The proposed system separates the user interface, application service, durable state, context assembly and model inference.</p>
           <div className="space-y-3 rounded-2xl border border-white/10 bg-slate-950/50 p-4 sm:p-6">
             <div className="rounded-xl border border-violet-400/30 bg-violet-500/10 p-4 text-center"><h3 className="font-semibold text-white">React · TypeScript · Vite</h3><p className="text-sm">Workspace UI, Chat, Memory Inspector, Context Health</p></div>
-            <div aria-hidden="true" className="text-center text-violet-300">↓</div>
+            <div aria-hidden="true" className="text-center text-violet-300"><ArrowDown size={18} aria-hidden="true" className="mx-auto"/></div>
             <div className="rounded-xl border border-sky-400/30 bg-sky-500/10 p-4 text-center"><h3 className="font-semibold text-white">Python · FastAPI</h3><p className="text-sm">Application API, context assembly and handoff generation</p></div>
-            <div aria-hidden="true" className="text-center text-violet-300">↓</div>
+            <div aria-hidden="true" className="text-center text-violet-300"><ArrowDown size={18} aria-hidden="true" className="mx-auto"/></div>
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="rounded-xl border border-white/10 p-4"><h3 className="font-semibold text-white">SQLite</h3><p className="text-sm">Workspace state, dialogue and handoff snapshots</p></div>
               <div className="rounded-xl border border-white/10 p-4"><h3 className="font-semibold text-white">Context Engine</h3><p className="text-sm">Select relevant state and assemble model requests</p></div>
             </div>
-            <div aria-hidden="true" className="text-center text-violet-300">↓</div>
+            <div aria-hidden="true" className="text-center text-violet-300"><ArrowDown size={18} aria-hidden="true" className="mx-auto"/></div>
             <div className="rounded-xl border border-violet-400/30 p-4 text-center"><h3 className="font-semibold text-white">Provider-independent model interface</h3><div className="mt-3 grid gap-3 sm:grid-cols-2"><div className="rounded-lg bg-white/5 p-3">Ollama · Local inference</div><div className="rounded-lg bg-white/5 p-3">Hosted model API</div></div></div>
             <p className="text-xs text-slate-400">Conceptual service and data-flow diagram; not a deployed system.</p>
           </div>

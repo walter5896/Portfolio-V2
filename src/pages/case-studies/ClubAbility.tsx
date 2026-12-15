@@ -1,3 +1,4 @@
+import { ArrowRight, ArrowDown } from "lucide-react";
 import { useState } from "react";
 import CaseStudyLayout, { CodeExcerpt } from "../../components/case-study/CaseStudyLayout";
 import { projects } from "../../data/projects";
@@ -60,7 +61,7 @@ function BilingualPreview() {
           <p className="text-xs font-bold uppercase tracking-widest text-[#17667c]">Club Ability</p>
           <h3 className="mt-3 max-w-2xl text-2xl font-bold leading-tight sm:text-4xl">{t.title}</h3>
           <p className="mt-3 max-w-xl text-sm leading-relaxed sm:text-base">{t.description}</p>
-          <p className="mt-5 inline-block rounded-lg bg-[#0c3a4a] px-4 py-2 text-sm font-semibold text-white">{t.action} →</p>
+          <p className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#0c3a4a] px-4 py-2 text-sm font-semibold text-white">{t.action} <ArrowRight size={16} aria-hidden="true"/></p>
           <div className="mt-6 grid gap-2 sm:grid-cols-3">
             {t.cards.map((card) => <div key={card} className="rounded-lg border border-[#c1d5db] bg-white p-3 text-sm font-semibold">{card}</div>)}
           </div>
@@ -124,7 +125,7 @@ export default function ClubAbility() {
                   <ol className="mt-3 flex flex-wrap items-center gap-2 text-sm">
                     {journey.steps.map((step, index) => (
                       <li key={step} className="flex items-center gap-2">
-                        {index > 0 && <span aria-hidden="true" className="text-cyan-300">→</span>}
+                        {index > 0 && <ArrowRight size={16} aria-hidden="true" className="text-cyan-300 shrink-0"/>}
                         <span className="rounded-lg border border-cyan-300/20 bg-cyan-300/5 px-3 py-2">{step}</span>
                       </li>
                     ))}
@@ -151,9 +152,9 @@ export default function ClubAbility() {
           content: <>
             <div className="rounded-xl border border-white/10 bg-slate-950/50 p-5">
               <div className="rounded-lg border border-cyan-300/30 bg-cyan-300/10 p-3 text-center font-mono text-sm text-cyan-100">LanguageProvider</div>
-              <div aria-hidden="true" className="py-2 text-center text-cyan-300">↓</div>
+              <div aria-hidden="true" className="py-2 text-center text-cyan-300"><ArrowDown size={18} aria-hidden="true" className="mx-auto"/></div>
               <div className="rounded-lg border border-white/15 p-3 text-center font-mono text-sm text-white">Routes → RootLayout</div>
-              <div aria-hidden="true" className="py-2 text-center text-cyan-300">↓</div>
+              <div aria-hidden="true" className="py-2 text-center text-cyan-300"><ArrowDown size={18} aria-hidden="true" className="mx-auto"/></div>
               <div className="grid gap-2 sm:grid-cols-3">
                 {["Header / Footer", "Outlet: 15 pages", "Login overlay"].map((item) => <div key={item} className="rounded-lg border border-white/10 p-3 text-center text-sm">{item}</div>)}
               </div>

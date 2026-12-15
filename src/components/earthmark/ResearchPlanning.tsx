@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 export default function ResearchPlanning() {
   return (
     <section id="research" className="py-20 px-6 bg-white">
@@ -51,7 +52,7 @@ export default function ResearchPlanning() {
 
               <ul className="space-y-3">
                 <li className="flex items-start">
-                  <span className="text-[#52999c] mr-3 text-2xl">→</span>
+                  <ArrowRight size={20} aria-hidden="true" className="text-[#52999c] mr-3 mt-1 shrink-0"/>
                   <span className="text-xl text-black">
                     Implement art direction using HTML5 picture element for
                     optimal image cropping
@@ -59,7 +60,7 @@ export default function ResearchPlanning() {
                 </li>
 
                 <li className="flex items-start">
-                  <span className="text-[#52999c] mr-3 text-2xl">→</span>
+                  <ArrowRight size={20} aria-hidden="true" className="text-[#52999c] mr-3 mt-1 shrink-0"/>
                   <span className="text-xl text-black">
                     Organize SCSS architecture for scalability and team
                     collaboration
@@ -67,7 +68,7 @@ export default function ResearchPlanning() {
                 </li>
 
                 <li className="flex items-start">
-                  <span className="text-[#52999c] mr-3 text-2xl">→</span>
+                  <ArrowRight size={20} aria-hidden="true" className="text-[#52999c] mr-3 mt-1 shrink-0"/>
                   <span className="text-xl text-black">
                     Plan for video integration with accessibility features from
                     the start
@@ -75,7 +76,7 @@ export default function ResearchPlanning() {
                 </li>
 
                 <li className="flex items-start">
-                  <span className="text-[#52999c] mr-3 text-2xl">→</span>
+                  <ArrowRight size={20} aria-hidden="true" className="text-[#52999c] mr-3 mt-1 shrink-0"/>
                   <span className="text-xl text-black">
                     Design with semantic HTML to ensure screen reader
                     compatibility

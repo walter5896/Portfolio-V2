@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Rocket, Menu, X } from "lucide-react";
+import { Rocket, Menu, X, ArrowLeft } from "lucide-react";
 import { NavLink, Link, Outlet } from "react-router-dom";
 
 function CelestialLayout() {
@@ -24,7 +24,7 @@ function CelestialLayout() {
                 to="/projects"
                 className="text-sm text-slate-400 hover:text-white transition-colors whitespace-nowrap"
               >
-                ← Back to Projects
+                <ArrowLeft size={14} aria-hidden="true" className="inline-block shrink-0 align-middle mr-1"/> Back to Projects
               </Link>
 
               <div className="flex items-center gap-3 min-w-0">

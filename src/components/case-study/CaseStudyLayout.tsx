@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import type { ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ArrowLeft, BrainCircuit, ChevronDown, Flame, Languages, Layers, Network, Terminal } from "lucide-react";
+import { ArrowLeft, BrainCircuit, ChevronDown, Flame, Languages, Layers, Network, Terminal, ArrowRight } from "lucide-react";
 import ProjectArtwork, { identityStyle, identities } from "../portfolio/ProjectArtwork";
 import type { Project } from "../../data/projects";
 
@@ -131,8 +131,8 @@ export default function CaseStudyLayout({ project, headline, role, period, metri
           <h2 id={`${active.id}-heading`} tabIndex={-1}>{active.title}</h2>
           <div className="study-content space-y-5 leading-relaxed text-slate-300">{active.content}</div>
           <div className="study-pagination">
-            {activeIndex>0?<Link to={{hash:`#${sections[activeIndex-1].id}`}}>← {sections[activeIndex-1].title}</Link>:<Link to="/projects">← Project archive</Link>}
-            {activeIndex<sections.length-1?<Link to={{hash:`#${sections[activeIndex+1].id}`}}>{sections[activeIndex+1].title} →</Link>:<Link to="/projects">Explore other projects →</Link>}
+            {activeIndex>0?<Link to={{hash:`#${sections[activeIndex-1].id}`}}><ArrowLeft size={16} aria-hidden="true"/> <span>{sections[activeIndex-1].title}</span></Link>:<Link to="/projects"><ArrowLeft size={16} aria-hidden="true"/> <span>Project archive</span></Link>}
+            {activeIndex<sections.length-1?<Link to={{hash:`#${sections[activeIndex+1].id}`}}><span>{sections[activeIndex+1].title}</span> <ArrowRight size={16} aria-hidden="true"/></Link>:<Link to="/projects"><span>Explore other projects</span> <ArrowRight size={16} aria-hidden="true"/></Link>}
           </div>
         </section>}
       </div>

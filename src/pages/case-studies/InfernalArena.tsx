@@ -1,3 +1,4 @@
+import { ArrowDown, ArrowUpDown } from "lucide-react";
 import CaseStudyLayout, {
   CodeExcerpt,
   DemoVideo,
@@ -76,7 +77,7 @@ export default function InfernalArena() {
                   <p className="font-mono font-semibold text-amber-200">main.py → arena.py</p>
                   <p className="mt-1 text-sm">Menu and game orchestration</p>
                 </div>
-                <div aria-hidden="true" className="py-2 text-center text-amber-300">↓</div>
+                <div aria-hidden="true" className="py-2 text-center text-amber-300"><ArrowDown size={18} aria-hidden="true" className="mx-auto"/></div>
                 <div className="grid gap-3 sm:grid-cols-3">
                   {[["Combat", "Turns · spells · effects"], ["Economy", "Loot · inventory · shop"], ["Progression", "XP · attributes · unlocks"]].map(([title, detail]) => (
                     <div key={title} className="rounded-xl border border-white/10 bg-white/5 p-4 text-center">
@@ -84,7 +85,7 @@ export default function InfernalArena() {
                     </div>
                   ))}
                 </div>
-                <div aria-hidden="true" className="py-2 text-center text-amber-300">↕</div>
+                <div aria-hidden="true" className="py-2 text-center text-amber-300"><ArrowUpDown size={18} aria-hidden="true" className="mx-auto"/></div>
                 <div className="rounded-xl border border-amber-400/30 bg-amber-400/5 p-4 text-center">
                   <p className="font-semibold text-amber-200">Shared character dictionary</p>
                   <p className="mt-1 text-sm">Character state ↔ JSON save/load</p>

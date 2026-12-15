@@ -1,3 +1,4 @@
+import { ArrowLeft } from "lucide-react";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 
@@ -83,7 +84,7 @@ export default function Navigation() {
               to="/projects"
               className="text-sm text-gray-600 hover:text-[#52999c] transition-colors whitespace-nowrap"
             >
-              ← Back to Projects
+              <ArrowLeft size={14} aria-hidden="true" className="inline-block shrink-0 align-middle mr-1"/> Back to Projects
             </Link>
 
             {/* Logo */}

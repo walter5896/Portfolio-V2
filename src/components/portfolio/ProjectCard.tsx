@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import type { Project } from "../../data/projects";
 import ProjectArtwork, { identityStyle } from "./ProjectArtwork";
@@ -10,7 +11,7 @@ export default function ProjectCard({ project, wide = false }: { project: Projec
         <div className="folio-meta"><span>{project.category}</span><span>{project.status}</span></div>
         <h3>{project.title}</h3><p>{project.description}</p>
         <div className="folio-tags">{project.tags.slice(0, 4).map(tag => <span key={tag}>{tag}</span>)}</div>
-        <span className="folio-read">Explore case study <span aria-hidden="true">↗</span></span>
+        <span className="folio-read">Explore case study <ArrowRight size={16} aria-hidden="true"/></span>
       </div>
     </Link>
   </article>;
