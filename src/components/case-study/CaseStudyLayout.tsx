@@ -2,7 +2,8 @@ import { useLayoutEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowLeft, BrainCircuit, ChevronDown, Flame, Languages, Layers, Network, Terminal, ArrowRight, Play } from "lucide-react";
-import ProjectArtwork, { identityStyle, identities } from "../portfolio/ProjectArtwork";
+import ProjectArtwork from "../portfolio/ProjectArtwork";
+import { identityStyle, identities } from "../../data/projectIdentities";
 import type { Project } from "../../data/projects";
 
 type StudySection = { id: string; title: string; content: ReactNode };

@@ -1,7 +1,8 @@
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import type { Project } from "../../data/projects";
-import ProjectArtwork, { identityStyle } from "./ProjectArtwork";
+import ProjectArtwork from "./ProjectArtwork";
+import { identityStyle } from "../../data/projectIdentities";
 
 export default function ProjectCard({ project, wide = false }: { project: Project; wide?: boolean }) {
   return <article className={`folio-project${wide ? " folio-project-wide" : ""}`} style={identityStyle(project.id)}>

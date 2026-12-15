@@ -2,17 +2,17 @@ import { ArrowLeft } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
+const sections = [
+  { id: "home", label: "Introduction" },
+  { id: "overview", label: "Overview" },
+  { id: "process", label: "Process" },
+  { id: "results", label: "Results" },
+];
+
 export default function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  const sections = [
-    { id: "home", label: "Introduction" },
-    { id: "overview", label: "Overview" },
-    { id: "process", label: "Process" },
-    { id: "results", label: "Results" },
-  ];
 
   useEffect(() => {
     const handleScroll = () => {
