@@ -20,7 +20,7 @@ export default function Home() {
         <h1>Engineering <em>with intent.</em></h1>
         <p className="folio-lead">I build software where reliable systems, thoughtful design and practical problem-solving meet.</p>
         <p className="folio-muted">Utah Valley University student and freelance developer, pursuing software engineering, systems architecture and applied AI. My work spans delivered commercial applications, Linux tooling, and independent research.</p>
-        <div className="folio-actions"><Link className="folio-button" to="/projects">Explore my work <ArrowRight size={16} aria-hidden="true"/></Link><Link className="folio-button folio-button-alt" to="/about">About me</Link><a className="folio-text-link" href="https://github.com/walter5896" target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight size={16} aria-hidden="true"/></a></div>
+        <div className="folio-actions"><Link className="folio-button" to="/projects">Explore my work <ArrowRight size={16} aria-hidden="true"/></Link><Link className="folio-button folio-button-alt" to="/about">About me</Link><a className="folio-button folio-button-alt" href="/Walter-Blundell-Resume.pdf" target="_blank" rel="noopener noreferrer">View resume (PDF) <ArrowUpRight size={16} aria-hidden="true"/></a><a className="folio-text-link" href="https://github.com/walter5896" target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight size={16} aria-hidden="true"/></a></div>
       </div>
       <div className="folio-emblem"><span className="folio-kicker">An engineering philosophy</span><AlchemyMark className="folio-mark"/><p className="folio-emblem-name">The Technological Alchemist</p><span className="folio-emblem-caption">Observe · Deconstruct · Refine · Build</span></div>
     </section>
