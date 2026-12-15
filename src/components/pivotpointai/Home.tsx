@@ -1,4 +1,4 @@
-import imgImage1 from "../../assets/pivotpointai/pivotpointai-hero-desktop.png";
+import imgImage1 from "../../assets/pivotpointai/pivotpointai-hero-desktop.webp";
 
 export default function Home() {
   return (
@@ -59,6 +59,10 @@ export default function Home() {
           <div className="shadow-2xl rounded-lg overflow-hidden transform rotate-1 hover:rotate-0 transition-transform duration-300">
             <img
               src={imgImage1}
+              loading="eager"
+              fetchPriority="high"
+              width={1676}
+              height={3604}
               alt="PivotPoint AI Coaching website desktop screenshot"
               className="w-full h-auto"
             />

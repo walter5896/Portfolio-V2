@@ -1,3 +1,4 @@
+import { useState } from "react";
 import {
   Shield,
   Vote,
@@ -10,7 +11,15 @@ import {
   Layers,
 } from "lucide-react";
 
+const lifecycle = [
+  { title: "Concept bank", state: "concept_bank", detail: "A story concept enters the catalog before selection for a round." },
+  { title: "Active voting", state: "active_vote", detail: "Readers allocate available votes during a timed voting period." },
+  { title: "Winner in production", state: "winner_in_production", detail: "The selected story moves through development, artwork, final review and release preparation." },
+  { title: "Released", state: "released", detail: "Published content can be associated with digital comics, paperbacks or bundles, according to its configured availability." },
+];
+
 function Architecture() {
+  const [activeStage, setActiveStage] = useState(0);
   const modules = [
     {
       icon: Shield,
@@ -116,6 +125,31 @@ function Architecture() {
           </div>
         </div>
       </div>
+
+      <section className="mb-12 rounded-2xl border border-purple-500/20 bg-slate-900/50 p-6 md:p-10">
+        <h2 className="text-2xl font-bold text-white">Story lifecycle</h2>
+        <p className="mt-2 text-slate-300">Explore the four story states documented in the relational model. Production stages are tracked separately from story status.</p>
+        <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {lifecycle.map((stage, index) => <button key={stage.state} type="button" aria-pressed={activeStage === index} onClick={() => setActiveStage(index)} className={`rounded-xl border p-4 text-left transition ${activeStage === index ? "border-purple-400 bg-purple-500/20" : "border-white/10 bg-slate-950/50 hover:border-purple-400/50"}`}><span className="block text-xs text-purple-300">0{index + 1}</span><span className="mt-2 block font-semibold text-white">{stage.title}</span></button>)}
+        </div>
+        <div aria-live="polite" className="mt-4 rounded-xl border border-white/10 bg-slate-950/60 p-5"><code className="break-all text-sm text-purple-300">{lifecycle[activeStage].state}</code><p className="mt-2 text-slate-300">{lifecycle[activeStage].detail}</p></div>
+        <p className="mt-3 text-xs text-slate-400">Read-only conceptual demonstration; no connection to the client's database.</p>
+      </section>
+      <section className="mb-12 rounded-2xl border border-purple-500/20 bg-slate-900/50 p-6 md:p-10">
+        <h2 className="text-2xl font-bold text-white">Relational data and integrity</h2>
+        <p className="mt-2 text-slate-300">The May 2026 schema snapshot documents 13 tables. This grouped view illustrates their responsibilities, not the final exhaustive production schema.</p>
+        <div className="mt-5 grid gap-4 md:grid-cols-2">
+          {[
+            ["Identity & participation", "profiles · votes · voting_periods", "Per-user, per-story, per-round vote records; positive vote counts and nonnegative balance constraints."],
+            ["Publishing & reading", "stories · story_pages · saved_stories · reading_progress", "Story lifecycle and ordered pages, saved content, and unique reading-progress records."],
+            ["Commerce & access", "products · orders · order_items · user_story_access", "Products link to stories; order items record quantities and vote rewards; entitlements associate purchases with digital or bundle access."],
+            ["Site configuration", "homepage_content · site_settings", "Client-managed presentation and configurable site settings."]
+          ].map(([title, tables, detail]) => <div key={title} className="rounded-xl border border-white/10 bg-slate-950/50 p-5"><h3 className="font-semibold text-white">{title}</h3><p className="mt-2 break-words font-mono text-xs text-purple-300">{tables}</p><p className="mt-3 text-sm text-slate-300">{detail}</p></div>)}
+        </div>
+        <h3 className="mt-6 font-semibold text-white">Example database constraint</h3>
+        <pre className="mt-3 overflow-x-auto rounded-lg bg-slate-950 p-4 text-sm text-purple-200"><code>{"UNIQUE (user_id, story_id, voting_period_id)"}</code></pre>
+        <p className="mt-3 text-sm text-slate-300">This prevents duplicate aggregate vote records for the same user, story and round; it does not limit a reader to one vote or independently establish all voting rules.</p>
+      </section>
 
       {/* Modules Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">

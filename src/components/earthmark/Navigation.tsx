@@ -1,21 +1,22 @@
+import { ArrowLeft } from "lucide-react";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+
+const sections = [
+  { id: "hero", label: "Overview" },
+  { id: "problem-goals", label: "Problem & Goals" },
+  { id: "visual-identity", label: "Visual Identity" },
+  { id: "research", label: "Research" },
+  { id: "process", label: "Process" },
+  { id: "accessibility", label: "Accessibility" },
+  { id: "outcome", label: "Outcome" },
+  { id: "reflection", label: "Reflection" },
+  { id: "future", label: "Future" },
+];
 
 export default function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("hero");
-
-  const sections = [
-    { id: "hero", label: "Overview" },
-    { id: "problem-goals", label: "Problem & Goals" },
-    { id: "visual-identity", label: "Visual Identity" },
-    { id: "research", label: "Research" },
-    { id: "process", label: "Process" },
-    { id: "accessibility", label: "Accessibility" },
-    { id: "outcome", label: "Outcome" },
-    { id: "reflection", label: "Reflection" },
-    { id: "future", label: "Future" },
-  ];
 
   useEffect(() => {
     const handleScroll = () => {
@@ -83,7 +84,7 @@ export default function Navigation() {
               to="/projects"
               className="text-sm text-gray-600 hover:text-[#52999c] transition-colors whitespace-nowrap"
             >
-              ← Back to Projects
+              <ArrowLeft size={14} aria-hidden="true" className="inline-block shrink-0 align-middle mr-1"/> Back to Projects
             </Link>
 
             {/* Logo */}
@@ -126,11 +127,17 @@ export default function Navigation() {
   );
 }
 
+type MobileMenuProps = {
+  sections: readonly { id: string; label: string }[];
+  scrollToSection: (id: string) => void;
+  activeSection: string;
+};
+
 function MobileMenu({
   sections,
   scrollToSection,
   activeSection,
-}: any) {
+}: MobileMenuProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   const handleClick = (id: string) => {
@@ -172,7 +179,7 @@ function MobileMenu({
       {isOpen && (
         <div className="absolute top-full left-0 right-0 bg-white shadow-lg border-b border-gray-200">
           <div className="px-6 py-4 space-y-2">
-            {sections.map((section: any) => (
+            {sections.map((section) => (
               <button
                 key={section.id}
                 onClick={() => handleClick(section.id)}

@@ -1,17 +1,18 @@
+import { ArrowLeft } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+
+const sections = [
+  { id: "home", label: "Introduction" },
+  { id: "overview", label: "Overview" },
+  { id: "process", label: "Process" },
+  { id: "results", label: "Results" },
+];
 
 export default function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  const sections = [
-    { id: "home", label: "Introduction" },
-    { id: "overview", label: "Overview" },
-    { id: "process", label: "Process" },
-    { id: "results", label: "Results" },
-  ];
 
   useEffect(() => {
     const handleScroll = () => {
@@ -75,7 +76,7 @@ export default function Navigation() {
               to="/projects"
               className="hidden sm:inline text-sm text-gray-600 hover:text-blue-600 transition-colors whitespace-nowrap"
             >
-              ← Back to Projects
+              <ArrowLeft size={14} aria-hidden="true" className="inline-block shrink-0 align-middle mr-1"/> Back to Projects
             </Link>
 
             <button
@@ -147,7 +148,7 @@ export default function Navigation() {
                 className="block px-4 py-3 rounded-lg text-gray-700 hover:bg-gray-100"
                 onClick={() => setMobileMenuOpen(false)}
               >
-                ← Back to Projects
+                <ArrowLeft size={14} aria-hidden="true" className="inline-block shrink-0 align-middle mr-1"/> Back to Projects
               </Link>
 
               {sections.map((section) => (

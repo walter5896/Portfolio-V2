@@ -1,4 +1,4 @@
-import logo from "../../assets/earthmark/earthmark-logo.png";
+import logo from "../../assets/earthmark/earthmark-logo.webp";
 
 export default function VisualIdentity() {
   const colors = [
@@ -116,6 +116,10 @@ export default function VisualIdentity() {
 
               <img
                 src={logo}
+                loading="lazy"
+                decoding="async"
+                width={596}
+                height={408}
                 alt="Earthmark Studios logo"
                 className="h-32 w-auto border border-black shadow-md"
               />

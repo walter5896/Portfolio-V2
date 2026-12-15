@@ -1,4 +1,5 @@
-import imgResponsiveArt from "../../assets/earthmark/earthmark-art-direction.png";
+import { ArrowRight } from "lucide-react";
+import imgResponsiveArt from "../../assets/earthmark/earthmark-art-direction.webp";
 
 export default function DesignProcess() {
   return (
@@ -15,6 +16,10 @@ export default function DesignProcess() {
               <div className="bg-[#d9d9d9] border border-black p-8 rounded-lg shadow-lg">
                 <img
                   src={imgResponsiveArt}
+                  loading="lazy"
+                  decoding="async"
+                  width={1300}
+                  height={856}
                   alt="Responsive art direction diagram showing mobile, tablet, and desktop layouts"
                   className="w-full h-auto rounded shadow-md"
                 />
@@ -80,7 +85,7 @@ export default function DesignProcess() {
                     },
                   ].map((item) => (
                     <li key={item.file} className="flex items-start">
-                      <span className="text-[#9ccff2] mr-3 font-bold">→</span>
+                      <ArrowRight size={18} aria-hidden="true" className="text-[#9ccff2] mr-3 mt-1 shrink-0"/>
                       <span className="font-['Roboto',sans-serif] text-lg text-white">
                         <span className="font-bold">{item.file}</span> — {item.desc}
                       </span>

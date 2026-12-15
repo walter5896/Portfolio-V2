@@ -1,4 +1,4 @@
-import imgImage9 from "../../assets/pivotpointai/pivotpointai-live-site-qr.png";
+import imgImage9 from "../../assets/pivotpointai/pivotpointai-live-site-qr.webp";
 import starIcon from "../../assets/pivotpointai/pivotpointai-star.svg";
 
 export default function Conclusion() {
@@ -16,6 +16,8 @@ export default function Conclusion() {
           <div className="bg-[#f8f8f8] border-2 border-[#f2e1e1] rounded-lg p-8 shadow-lg mb-8 relative">
             <img
               src={starIcon}
+              loading="lazy"
+              decoding="async"
               alt=""
               aria-hidden="true"
               className="absolute -top-6 right-8 w-14 h-14"
@@ -95,6 +97,10 @@ export default function Conclusion() {
             <div className="inline-block bg-white rounded-lg shadow-xl p-6">
               <img
                 src={imgImage9}
+                loading="lazy"
+                decoding="async"
+                width={724}
+                height={1040}
                 alt="PivotPoint AI Coaching QR code"
                 className="w-64 h-auto mx-auto mb-4"
               />

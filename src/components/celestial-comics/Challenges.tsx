@@ -65,6 +65,11 @@ function Challenges() {
       impact:
         "Added a stronger security foundation and protected core data workflows even if client-side logic was bypassed or misused.",
     },
+    {
+      challenge: "A transferred deployment needed to work in the client's environment",
+      solution: "Reconfigured deployment and payment settings for the client handoff. During sandbox setup, I investigated a missing server-side Stripe configuration value, corrected the deployment environment and re-tested product creation and checkout.",
+      impact: "Resolved the deployment configuration issue and successfully validated product creation and the checkout return flow.",
+    },
   ];
 
   return (

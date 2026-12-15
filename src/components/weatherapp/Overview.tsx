@@ -1,6 +1,6 @@
 import { AlertCircle, Target, Users, CheckCircle } from "lucide-react";
-import problemImage from "../../assets/weatherapp/weatherapp-problem.png";
-import objectivesImage from "../../assets/weatherapp/weatherapp-objectives.png";
+import problemImage from "../../assets/weatherapp/weatherapp-problem.webp";
+import objectivesImage from "../../assets/weatherapp/weatherapp-objectives.webp";
 
 export default function Overview() {
   const objectives = [
@@ -43,6 +43,10 @@ export default function Overview() {
             <div className="mb-6 flex justify-center">
               <img
                 src={problemImage}
+                loading="lazy"
+                decoding="async"
+                width={600}
+                height={600}
                 alt="Weather app problem statement visual"
                 className="w-32 h-32 object-cover rounded-2xl shadow-lg"
               />
@@ -69,6 +73,10 @@ export default function Overview() {
             <div className="mb-6 flex justify-center">
               <img
                 src={objectivesImage}
+                loading="lazy"
+                decoding="async"
+                width={600}
+                height={600}
                 alt="Weather app objectives visual"
                 className="w-32 h-32 object-cover rounded-2xl shadow-lg"
               />

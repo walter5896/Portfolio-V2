@@ -1,6 +1,6 @@
-import desktopMockup from "../../assets/earthmark/earthmark-desktop.png";
-import tabletMockup from "../../assets/earthmark/earthmark-tablet.png";
-import mobileMockup from "../../assets/earthmark/earthmark-mobile.png";
+import desktopMockup from "../../assets/earthmark/earthmark-desktop.webp";
+import tabletMockup from "../../assets/earthmark/earthmark-tablet.webp";
+import mobileMockup from "../../assets/earthmark/earthmark-mobile.webp";
 
 export default function Hero() {
   const tags = [
@@ -63,6 +63,10 @@ export default function Hero() {
             <div className="shadow-2xl rounded-lg overflow-hidden">
               <img
                 src={desktopMockup}
+                loading="eager"
+                fetchPriority="high"
+                width={1824}
+                height={2292}
                 alt="Earthmark Studios desktop mockup showing the website homepage"
                 className="w-full h-auto"
               />
@@ -75,8 +79,12 @@ export default function Hero() {
               <div className="shadow-xl rounded-lg overflow-hidden inline-block">
                 <img
                   src={tabletMockup}
+                  loading="lazy"
+                  decoding="async"
+                  width={932}
+                  height={1504}
                   alt="Earthmark Studios tablet mockup"
-                  className="h-auto max-h-[500px]"
+                  className="w-auto max-w-full h-auto max-h-[500px]"
                 />
               </div>
             </div>
@@ -86,8 +94,12 @@ export default function Hero() {
               <div className="shadow-xl rounded-lg overflow-hidden inline-block">
                 <img
                   src={mobileMockup}
+                  loading="lazy"
+                  decoding="async"
+                  width={776}
+                  height={1616}
                   alt="Earthmark Studios mobile mockup"
-                  className="h-auto max-h-[500px]"
+                  className="w-auto max-w-full h-auto max-h-[500px]"
                 />
               </div>
             </div>

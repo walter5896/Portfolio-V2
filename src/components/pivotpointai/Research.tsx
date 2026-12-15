@@ -1,5 +1,5 @@
-import imgImage4 from "../../assets/pivotpointai/pivotpointai-lead-form.png";
-import imgImage5 from "../../assets/pivotpointai/pivotpointai-survey-results.png";
+import imgImage4 from "../../assets/pivotpointai/pivotpointai-lead-form.webp";
+import imgImage5 from "../../assets/pivotpointai/pivotpointai-survey-results.webp";
 
 export default function Research() {
   return (
@@ -54,6 +54,10 @@ export default function Research() {
             <div className="bg-white rounded-lg shadow-xl overflow-hidden">
               <img
                 src={imgImage4}
+                loading="lazy"
+                decoding="async"
+                width={1704}
+                height={944}
                 alt="PivotPoint AI lead form or validation visual"
                 className="w-full h-auto"
               />
@@ -65,6 +69,10 @@ export default function Research() {
               </h4>
               <img
                 src={imgImage5}
+                loading="lazy"
+                decoding="async"
+                width={1440}
+                height={932}
                 alt="PivotPoint AI survey results"
                 className="w-full h-auto"
               />

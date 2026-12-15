@@ -17,7 +17,7 @@ function Overview() {
       <div className="text-center mb-20">
         <div className="inline-block bg-purple-500/10 border border-purple-500/30 rounded-full px-6 py-2 mb-6">
           <span className="text-purple-300 text-sm font-medium">
-            Ground-Up Development
+            Delivered · Paid freelance engagement
           </span>
         </div>
 
@@ -27,9 +27,7 @@ function Overview() {
 
         <p className="text-xl md:text-2xl text-slate-300 max-w-3xl mx-auto mb-8">
           A full-stack comic voting and commerce platform built from scratch,
-          transforming a client concept into a production-ready web application
-          with custom content management, structured voting logic, and secure
-          payment workflows.
+          delivered to my first paying client in July 2026. The platform connects reader participation, comic publishing, content management and commerce.
         </p>
 
         <div className="flex flex-wrap gap-3 justify-center">
@@ -48,29 +46,48 @@ function Overview() {
         </div>
       </div>
 
+      <div className="mb-12 rounded-2xl border border-purple-500/30 bg-slate-900/60 p-6 md:p-8">
+        <p className="text-sm font-medium text-purple-300">Sole developer · March–July 2026</p>
+        <h2 className="mt-2 text-2xl font-bold text-white">From client concept to delivered product</h2>
+        <p className="mt-3 leading-relaxed text-slate-300">I handled requirements, interface design, frontend and backend implementation, deployment, and the client handoff. The engagement was paid in full, and I supplied an operational guide covering the connected services and ongoing responsibilities.</p>
+        <p className="mt-3 text-sm text-slate-400">Delivered on the client’s custom domain, celestialcomics.com, in July 2026. The original development deployment remains available as a front-end preview.</p>
+        <div className="mt-5 flex flex-col items-start gap-3">
+          <a
+            href="https://celestialcomics.netlify.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-lg border border-purple-500/40 bg-purple-500/15 px-5 py-3 text-sm font-semibold text-purple-200 transition-colors hover:bg-purple-500/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple-300"
+          >
+            View archived front-end preview
+            <ChevronRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+          <p className="text-sm text-slate-400">Historical deployment from May 2026. Backend-dependent features, including account access, voting and checkout, are not available in this preview.</p>
+        </div>
+      </div>
+
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20">
         <div className="bg-slate-900/50 border border-purple-500/20 rounded-xl p-6 backdrop-blur-sm">
           <div className="w-12 h-12 bg-purple-500/20 rounded-lg flex items-center justify-center mb-4">
             <Target className="w-6 h-6 text-purple-400" />
           </div>
-          <h3 className="text-2xl font-bold text-white mb-2">15+</h3>
-          <p className="text-slate-300">Multi-Page Views</p>
+          <h3 className="text-2xl font-bold text-white mb-2">13</h3>
+          <p className="text-slate-300">Tables in May schema snapshot</p>
         </div>
 
         <div className="bg-slate-900/50 border border-purple-500/20 rounded-xl p-6 backdrop-blur-sm">
           <div className="w-12 h-12 bg-pink-500/20 rounded-lg flex items-center justify-center mb-4">
             <Layers className="w-6 h-6 text-pink-400" />
           </div>
-          <h3 className="text-2xl font-bold text-white mb-2">17+</h3>
-          <p className="text-slate-300">Modular JavaScript Files</p>
+          <h3 className="text-2xl font-bold text-white mb-2">4</h3>
+          <p className="text-slate-300">Story lifecycle states</p>
         </div>
 
         <div className="bg-slate-900/50 border border-purple-500/20 rounded-xl p-6 backdrop-blur-sm">
           <div className="w-12 h-12 bg-purple-500/20 rounded-lg flex items-center justify-center mb-4">
             <Zap className="w-6 h-6 text-purple-400" />
           </div>
-          <h3 className="text-2xl font-bold text-white mb-2">Full RLS</h3>
-          <p className="text-slate-300">Database Security Policies</p>
+          <h3 className="text-2xl font-bold text-white mb-2">July 2026</h3>
+          <p className="text-slate-300">Client handoff completed</p>
         </div>
       </div>
 
@@ -82,7 +99,7 @@ function Overview() {
             comic platform, but quickly evolved into a much broader full-stack
             system. At its core, the site allows users to browse stories,
             participate in timed voting rounds, save content, manage profiles,
-            and purchase merchandise that awards bonus voting power.
+            track reading progress, and purchase merchandise or digital comics, with product-linked vote rewards and access entitlements.
           </p>
 
           <p>
@@ -100,7 +117,7 @@ function Overview() {
             The backend is powered by{" "}
             <span className="text-purple-400 font-medium">Supabase</span>,
             which handles authentication, relational PostgreSQL data storage,
-            and permission control. Every major table was secured with{" "}
+            and permission control. The permission model used{" "}
             <span className="text-purple-400 font-medium">
               Row-Level Security policies
             </span>{" "}
@@ -115,8 +132,7 @@ function Overview() {
               serverless functions
             </span>
             , allowing sensitive logic such as vote management, admin actions,
-            role updates, and Stripe checkout session creation to remain secure
-            and separate from public client code.
+            role updates, and Stripe checkout session creation to run separately from public client code.
           </p>
 
           <p>
@@ -125,8 +141,7 @@ function Overview() {
             <span className="text-purple-400 font-medium">
               Stripe-powered e-commerce
             </span>{" "}
-            into a single production-ready platform built to be maintainable,
-            scalable, and transferable to the client after development.
+            into a single platform delivered to the client. The Stripe checkout integration was implemented and validated in the test environment, with production payment credentials left under client control.
           </p>
         </div>
       </div>
@@ -148,6 +163,8 @@ function Overview() {
             <li>Administrative story, product, and user management tools</li>
             <li>Protected backend operations through serverless functions</li>
             <li>Role-based data access and moderation controls</li>
+            <li>Comic reader, saved stories, reading progress and purchased-content access</li>
+            <li>Production status tracking, dynamic team content and order administration</li>
           </ul>
         </div>
       </div>

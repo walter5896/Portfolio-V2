@@ -1,7 +1,7 @@
 import { Lightbulb, Palette, Code2, Rocket, ArrowDown } from "lucide-react";
-import fetchLogicImage from "../../assets/weatherapp/weatherapp-fetch-logic.png";
-import persistenceLogicImage from "../../assets/weatherapp/weatherapp-persistence-logic.png";
-import domLogicImage from "../../assets/weatherapp/weatherapp-dom-logic.png";
+import fetchLogicImage from "../../assets/weatherapp/weatherapp-fetch-logic.webp";
+import persistenceLogicImage from "../../assets/weatherapp/weatherapp-persistence-logic.webp";
+import domLogicImage from "../../assets/weatherapp/weatherapp-dom-logic.webp";
 
 export default function Process() {
   const steps = [
@@ -17,6 +17,7 @@ export default function Process() {
         "Plan responsive layout using multiple CSS breakpoints.",
       ],
       codeSection: null,
+      codeDimensions: null,
       codeTitle: null,
       codeDescription: null,
     },
@@ -32,6 +33,7 @@ export default function Process() {
         "Large temperature display and clear weather icon.",
       ],
       codeSection: null,
+      codeDimensions: null,
       codeTitle: null,
       codeDescription: null,
     },
@@ -50,6 +52,7 @@ export default function Process() {
         "  • Store ZIP code in localStorage",
       ],
       codeSection: [fetchLogicImage, persistenceLogicImage, domLogicImage],
+      codeDimensions: [[1412, 560], [1412, 780], [1412, 580]],
       codeTitle: [
         'The "Data Fetching" Logic',
         'The "User Persistence" Logic',
@@ -73,6 +76,7 @@ export default function Process() {
         "Deployed on Netlify for public access and portfolio use",
       ],
       codeSection: null,
+      codeDimensions: null,
       codeTitle: null,
       codeDescription: null,
     },
@@ -148,8 +152,12 @@ export default function Process() {
                           <div className="rounded-xl overflow-hidden shadow-lg border border-gray-200">
                             <img
                               src={img}
+                              loading="lazy"
+                              decoding="async"
+                              width={step.codeDimensions?.[idx]?.[0]}
+                              height={step.codeDimensions?.[idx]?.[1]}
                               alt={step.codeTitle?.[idx] || "Code example"}
-                              className="w-full"
+                              className="w-full h-auto"
                             />
                           </div>
                         </div>

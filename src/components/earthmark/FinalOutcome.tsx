@@ -1,4 +1,4 @@
-import imgHeroLarge from "../../assets/earthmark/earthmark-final-hero.png";
+import imgHeroLarge from "../../assets/earthmark/earthmark-final-hero.webp";
 
 export default function FinalOutcome() {
   return (
@@ -13,6 +13,10 @@ export default function FinalOutcome() {
           <div className="rounded-lg overflow-hidden shadow-2xl">
             <img
               src={imgHeroLarge}
+              loading="lazy"
+              decoding="async"
+              width={2884}
+              height={1728}
               alt="Final Earthmark Studios website hero image showing modern architectural building"
               className="w-full h-auto"
             />
