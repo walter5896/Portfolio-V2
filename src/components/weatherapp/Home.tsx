@@ -24,6 +24,10 @@ export default function Home() {
             <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-cyan-500/10" />
             <img
               src={imgImage1}
+              loading="eager"
+              fetchPriority="high"
+              width={2660}
+              height={1344}
               alt="Weather App Interface"
               className="relative rounded-2xl shadow-2xl w-full"
             />

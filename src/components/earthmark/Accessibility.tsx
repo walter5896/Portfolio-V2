@@ -82,6 +82,10 @@ function Accessibility() {
               <div className="border border-black shadow-xl rounded-lg overflow-hidden">
                 <img
                   src={transcriptImage}
+                  loading="lazy"
+                  decoding="async"
+                  width={1396}
+                  height={704}
                   alt="Example of video transcript implementation showing expandable transcript below video player"
                   className="w-full h-auto"
                 />

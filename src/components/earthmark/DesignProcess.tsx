@@ -16,6 +16,10 @@ export default function DesignProcess() {
               <div className="bg-[#d9d9d9] border border-black p-8 rounded-lg shadow-lg">
                 <img
                   src={imgResponsiveArt}
+                  loading="lazy"
+                  decoding="async"
+                  width={1300}
+                  height={856}
                   alt="Responsive art direction diagram showing mobile, tablet, and desktop layouts"
                   className="w-full h-auto rounded shadow-md"
                 />

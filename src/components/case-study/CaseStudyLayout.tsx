@@ -1,7 +1,7 @@
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ArrowLeft, BrainCircuit, ChevronDown, Flame, Languages, Layers, Network, Terminal, ArrowRight } from "lucide-react";
+import { ArrowLeft, BrainCircuit, ChevronDown, Flame, Languages, Layers, Network, Terminal, ArrowRight, Play } from "lucide-react";
 import ProjectArtwork, { identityStyle, identities } from "../portfolio/ProjectArtwork";
 import type { Project } from "../../data/projects";
 
@@ -39,7 +39,7 @@ export function EvidenceImage({ src, alt, caption }: { src: string; alt: string;
   return (
     <figure className="overflow-hidden rounded-2xl border border-white/10 bg-black/30">
       <a href={src} target="_blank" rel="noopener noreferrer" aria-label={`Open full-size image: ${alt}`}>
-        <img src={src} alt={alt} loading="lazy" className="block h-auto w-full" />
+        <img src={src} alt={alt} loading="lazy" decoding="async" className="block h-auto w-full" />
       </a>
       <figcaption className="px-4 py-3 text-sm text-slate-300">{caption}</figcaption>
     </figure>
@@ -56,9 +56,25 @@ export function CodeExcerpt({ label, code }: { label: string; code: string }) {
 }
 
 export function DemoVideo({ videoId, title }: { videoId: string; title: string }) {
+  const [loadedVideo, setLoadedVideo] = useState<string | null>(null);
+  const frameRef = useRef<HTMLIFrameElement>(null);
+  const loaded = loadedVideo === videoId;
+
+  useLayoutEffect(() => {
+    if (loaded) frameRef.current?.focus({ preventScroll: true });
+  }, [loaded]);
+
   return (
     <div className="space-y-3">
-      <iframe className="aspect-video w-full rounded-xl border border-white/10 bg-black" src={`https://www.youtube-nocookie.com/embed/${videoId}`} title={title} loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
+      {loaded ? (
+        <iframe ref={frameRef} className="block aspect-video w-full rounded-xl border border-white/10 bg-black" src={`https://www.youtube-nocookie.com/embed/${videoId}`} title={title} allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
+      ) : (
+        <button type="button" onClick={() => setLoadedVideo(videoId)} aria-label={`Load video: ${title}`} className="flex aspect-video w-full cursor-pointer flex-col items-center justify-center gap-3 rounded-xl border border-white/15 bg-slate-950 px-4 text-center text-slate-200 transition-colors hover:border-white/40 hover:bg-slate-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+          <span className="flex size-14 items-center justify-center rounded-full border border-white/30 bg-white/10"><Play size={24} aria-hidden="true" /></span>
+          <span className="font-semibold">Load demonstration</span>
+          <span className="text-sm text-slate-400">YouTube player loads on request.</span>
+        </button>
+      )}
       <a className="text-violet-300 underline underline-offset-4 hover:text-white" href={`https://www.youtube.com/watch?v=${videoId}`} target="_blank" rel="noopener noreferrer">Watch on YouTube (opens in a new tab)</a>
     </div>
   );

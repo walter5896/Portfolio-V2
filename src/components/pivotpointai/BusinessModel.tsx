@@ -13,6 +13,10 @@ export default function BusinessModel() {
         <div className="bg-[#f2f2f2] rounded-lg shadow-lg overflow-hidden mb-12">
           <img
             src={imgImage6}
+            loading="lazy"
+            decoding="async"
+            width={2888}
+            height={2616}
             alt="PivotPoint AI business model overview"
             className="w-full h-auto"
           />
@@ -56,6 +60,10 @@ export default function BusinessModel() {
               <div className="shadow-xl rounded-lg overflow-hidden transform hover:scale-105 transition-transform">
                 <img
                   src={imgImage7}
+                  loading="lazy"
+                  decoding="async"
+                  width={141}
+                  height={1092}
                   alt="PivotPoint AI mobile screenshot"
                   className="h-96 w-auto object-contain"
                 />
@@ -64,6 +72,10 @@ export default function BusinessModel() {
               <div className="shadow-xl rounded-lg overflow-hidden transform hover:scale-105 transition-transform">
                 <img
                   src={imgImage8}
+                  loading="lazy"
+                  decoding="async"
+                  width={504}
+                  height={1472}
                   alt="PivotPoint AI tablet screenshot"
                   className="h-64 w-auto object-contain"
                 />
