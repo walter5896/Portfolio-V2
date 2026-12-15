@@ -1,0 +1,84 @@
+diff --git a/src/components/case-study/CaseStudyLayout.tsx b/src/components/case-study/CaseStudyLayout.tsx
+--- a/src/components/case-study/CaseStudyLayout.tsx
++++ b/src/components/case-study/CaseStudyLayout.tsx
+@@ -1,4 +1,4 @@
+-import { useEffect, useRef } from "react";
++import { useLayoutEffect, useRef } from "react";
+ import type { ReactNode } from "react";
+ import { Link, useLocation } from "react-router-dom";
+ import { ArrowLeft, BrainCircuit, ChevronDown, Flame, Languages, Layers, Network, Terminal } from "lucide-react";
+@@ -66,7 +66,7 @@
+ 
+ export default function CaseStudyLayout({ project, headline, role, period, metrics = [], sections }: Props) {
+   const location = useLocation();
+-  const headingRef = useRef<HTMLHeadingElement>(null);
++  const titleRef = useRef<HTMLHeadingElement>(null);
+   const menuRef = useRef<HTMLDetailsElement>(null);
+   const hash = location.hash.slice(1);
+   const activeIndex = Math.max(0, sections.findIndex(section => section.id === hash));
+@@ -79,36 +79,25 @@
+     <Link key={section.id} to={{ hash: `#${section.id}` }}
+       aria-current={activeIndex === index ? "location" : undefined}
+       className={activeIndex === index ? "active" : ""}
+-      onClick={() => {
+-        closeMenu();
+-        if (hash === section.id) {
+-          headingRef.current?.focus({ preventScroll: true });
+-          headingRef.current?.scrollIntoView({ block: "start" });
+-        }
+-      }} title={section.title}>
++      onClick={closeMenu} title={section.title}>
+       {shortLabel(section)}
+     </Link>
+   ));
+ 
+-  useEffect(() => {
++  // Chapter hashes select views, rather than scrolling to in-page anchors.
++  // Reset after React commits the new chapter and before the browser paints.
++  useLayoutEffect(() => {
+     if (menuRef.current) menuRef.current.open = false;
+-    if (hash && active?.id === hash) {
+-      headingRef.current?.focus({ preventScroll: true });
+-      headingRef.current?.scrollIntoView({ block: "start" });
+-    } else if (!hash) {
+-      window.scrollTo(0, 0);
+-    }
+-  }, [hash, active?.id]);
++    titleRef.current?.focus({ preventScroll: true });
++    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
++  }, [location.pathname, location.hash, location.key]);
+ 
+   return <div className={`study-shell study-${project.id}`} style={identityStyle(project.id)}>
+     <header className="study-context-header">
+       <div className="folio-container study-context-inner">
+         <div className="study-context-identity">
+           <Link to="/projects" className="study-context-back"><ArrowLeft size={16} aria-hidden="true"/><span>Back to Projects</span></Link>
+-          <Link to={{ pathname: project.path, hash: "" }} className="study-context-brand" aria-label={`${project.title} case study home`} onClick={() => {
+-            closeMenu();
+-            if (!hash) window.scrollTo(0, 0);
+-          }}>
++          <Link to={{ pathname: project.path, hash: "" }} className="study-context-brand" aria-label={`${project.title} case study home`} onClick={closeMenu}>
+             <span className="study-context-icon"><ProjectIcon size={21} aria-hidden="true"/></span>
+             <span className="study-context-name"><strong>{project.title}</strong><small>Case Study</small></span>
+           </Link>
+@@ -129,7 +118,7 @@
+       <header className="study-hero">
+         <div className="study-hero-copy">
+           <p className="study-kicker">{theme?.label} / {project.category} / {project.status}</p>
+-          <h1>{project.title}</h1><p className="study-headline">{headline}</p><p className="study-description">{project.description}</p>
++          <h1 ref={titleRef} tabIndex={-1}>{project.title}</h1><p className="study-headline">{headline}</p><p className="study-description">{project.description}</p>
+           <dl className="study-meta"><div><dt>Role</dt><dd>{role}</dd></div><div><dt>Period</dt><dd>{period}</dd></div></dl>
+           <div className="folio-tags">{project.tags.map(tag=><span key={tag}>{tag}</span>)}</div>
+         </div>
+@@ -137,9 +126,9 @@
+       </header>
+       {metrics.length>0&&<dl className="study-metrics">{metrics.map(metric=><div key={metric.label}><dd>{metric.value}</dd><dt>{metric.label}</dt></div>)}</dl>}
+       <div className="study-workspace">
+-        {active&&<section className="study-chapter" id={active.id} aria-labelledby={`${active.id}-heading`}>
++        {active&&<section className="study-chapter" id={`chapter-${active.id}`} aria-labelledby={`${active.id}-heading`}>
+           <p className="study-kicker">Chapter {String(activeIndex+1).padStart(2,"0")} / {String(sections.length).padStart(2,"0")}</p>
+-          <h2 id={`${active.id}-heading`} tabIndex={-1} ref={headingRef}>{active.title}</h2>
++          <h2 id={`${active.id}-heading`} tabIndex={-1}>{active.title}</h2>
+           <div className="study-content space-y-5 leading-relaxed text-slate-300">{active.content}</div>
+           <div className="study-pagination">
+             {activeIndex>0?<Link to={{hash:`#${sections[activeIndex-1].id}`}}>← {sections[activeIndex-1].title}</Link>:<Link to="/projects">← Project archive</Link>}

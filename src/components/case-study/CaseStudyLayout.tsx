@@ -1,9 +1,30 @@
+import { useLayoutEffect, useRef } from "react";
 import type { ReactNode } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import { ArrowLeft, BrainCircuit, ChevronDown, Flame, Languages, Layers, Network, Terminal } from "lucide-react";
+import ProjectArtwork, { identityStyle, identities } from "../portfolio/ProjectArtwork";
 import type { Project } from "../../data/projects";
 
 type StudySection = { id: string; title: string; content: ReactNode };
 type StudyMetric = { value: string; label: string };
+
+const chapterLabels: Record<string, Record<string, string>> = {
+  "verified-snapshot-recovery": { overview: "Overview", demo: "Demo", architecture: "Architecture", implementation: "Engineering", evidence: "Evidence", reflection: "Reflection" },
+  "club-ability": { overview: "Overview", experience: "User Experience", internationalization: "Bilingual System", architecture: "Development", reflection: "Outcome" },
+  "infernal-arena": { overview: "Overview", demo: "Gameplay", architecture: "Architecture", gameplay: "Mechanics", implementation: "Engineering", testing: "Testing", reflection: "Reflection" },
+  "whitestone-distribution": { overview: "Overview", architecture: "Architecture", inventory: "Inventory", admin: "Administration", engineering: "Engineering", reflection: "Outcome" },
+  "localized-ai-infrastructure": { overview: "Overview", architecture: "Infrastructure", governance: "Governance", retrieval: "Retrieval", evaluation: "Evaluation", "next-steps": "Research" },
+  "ai-academic-workspace": { overview: "Overview", architecture: "Architecture", handoff: "Continue Fresh", health: "Context Health", evaluation: "Evaluation", next: "Roadmap" },
+};
+
+const projectIcons: Record<string, typeof Terminal> = {
+  "verified-snapshot-recovery": Terminal,
+  "club-ability": Languages,
+  "infernal-arena": Flame,
+  "whitestone-distribution": Layers,
+  "localized-ai-infrastructure": Network,
+  "ai-academic-workspace": BrainCircuit,
+};
 
 type Props = {
   project: Project;
@@ -44,31 +65,77 @@ export function DemoVideo({ videoId, title }: { videoId: string; title: string }
 }
 
 export default function CaseStudyLayout({ project, headline, role, period, metrics = [], sections }: Props) {
-  return (
-    <main className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-black text-white">
-      <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 md:py-20">
-        <Link to="/projects" className="inline-flex items-center gap-2 text-sm font-semibold text-violet-300 hover:text-white">← All projects</Link>
-        <header className="mt-8 overflow-hidden rounded-3xl border border-white/10 bg-white/5">
-          <div className={`h-1.5 bg-gradient-to-r ${project.accent}`} />
-          <div className="p-6 sm:p-10">
-            <p className="text-sm font-semibold uppercase tracking-widest text-violet-300">{project.category} · {project.status}</p>
-            <h1 className="mt-4 text-4xl font-bold leading-tight sm:text-6xl">{project.title}</h1>
-            <p className="mt-4 text-xl text-slate-200">{headline}</p>
-            <p className="mt-4 max-w-3xl text-base leading-relaxed text-slate-300">{project.description}</p>
-            <dl className="mt-7 grid gap-4 border-t border-white/10 pt-6 sm:grid-cols-2">
-              <div><dt className="text-xs uppercase tracking-widest text-slate-400">Role</dt><dd className="mt-1 font-medium">{role}</dd></div>
-              <div><dt className="text-xs uppercase tracking-widest text-slate-400">Period</dt><dd className="mt-1 font-medium">{period}</dd></div>
-            </dl>
-            <div className="mt-6 flex flex-wrap gap-2">{project.tags.map(tag => <span key={tag} className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-sm text-slate-200">{tag}</span>)}</div>
-          </div>
-        </header>
-        {metrics.length > 0 && <dl className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">{metrics.map(metric => <div key={metric.label} className="rounded-2xl border border-white/10 bg-white/5 p-5"><dt className="text-sm text-slate-400">{metric.label}</dt><dd className="mt-2 text-3xl font-bold text-white">{metric.value}</dd></div>)}</dl>}
-        <nav aria-label="Case study sections" className="mt-10 flex flex-wrap gap-2 border-y border-white/10 py-4">{sections.map(section => <a key={section.id} href={`#${section.id}`} className="rounded-lg px-3 py-2 text-sm text-slate-300 hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-violet-300">{section.title}</a>)}</nav>
-        <div className="mt-10 space-y-8">
-          {sections.map(section => <section key={section.id} id={section.id} aria-labelledby={`${section.id}-heading`} className="scroll-mt-24 rounded-3xl border border-white/10 bg-white/[0.035] p-6 sm:p-9"><h2 id={`${section.id}-heading`} className="mb-5 text-2xl font-bold sm:text-3xl">{section.title}</h2><div className="space-y-5 leading-relaxed text-slate-300">{section.content}</div></section>)}
+  const location = useLocation();
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const menuRef = useRef<HTMLDetailsElement>(null);
+  const hash = location.hash.slice(1);
+  const activeIndex = Math.max(0, sections.findIndex(section => section.id === hash));
+  const active = sections[activeIndex];
+  const theme = identities[project.id];
+  const ProjectIcon = projectIcons[project.id] ?? Terminal;
+  const shortLabel = (section: StudySection) => chapterLabels[project.id]?.[section.id] ?? section.title;
+  const closeMenu = () => { if (menuRef.current) menuRef.current.open = false; };
+  const chapterLinks = () => sections.map((section, index) => (
+    <Link key={section.id} to={{ hash: `#${section.id}` }}
+      aria-current={activeIndex === index ? "location" : undefined}
+      className={activeIndex === index ? "active" : ""}
+      onClick={closeMenu} title={section.title}>
+      {shortLabel(section)}
+    </Link>
+  ));
+
+  // Chapter hashes select views, rather than scrolling to in-page anchors.
+  // Reset after React commits the new chapter and before the browser paints.
+  useLayoutEffect(() => {
+    if (menuRef.current) menuRef.current.open = false;
+    titleRef.current?.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [location.pathname, location.hash, location.key]);
+
+  return <div className={`study-shell study-${project.id}`} style={identityStyle(project.id)}>
+    <header className="study-context-header">
+      <div className="folio-container study-context-inner">
+        <div className="study-context-identity">
+          <Link to="/projects" className="study-context-back"><ArrowLeft size={16} aria-hidden="true"/><span>Back to Projects</span></Link>
+          <Link to={{ pathname: project.path, hash: "" }} className="study-context-brand" aria-label={`${project.title} case study home`} onClick={closeMenu}>
+            <span className="study-context-icon"><ProjectIcon size={21} aria-hidden="true"/></span>
+            <span className="study-context-name"><strong>{project.title}</strong><small>Case Study</small></span>
+          </Link>
         </div>
-        <Link to="/projects" className="mt-10 inline-block rounded-xl bg-white px-5 py-3 font-semibold text-slate-950 hover:bg-violet-100">← Explore more projects</Link>
+        <nav className="study-context-tabs" aria-label={`${project.title} chapters`}>{chapterLinks()}</nav>
+        <details className="study-context-menu" ref={menuRef} onKeyDown={event => {
+          if (event.key === "Escape" && menuRef.current?.open) {
+            menuRef.current.open = false;
+            menuRef.current.querySelector("summary")?.focus();
+          }
+        }}>
+          <summary><span>Chapter {activeIndex + 1} of {sections.length}: {active ? shortLabel(active) : "Overview"}</span><ChevronDown size={17} aria-hidden="true"/></summary>
+          <nav aria-label={`${project.title} chapter menu`}>{chapterLinks()}</nav>
+        </details>
+      </div>
+    </header>
+    <main className="folio-container study-container">
+      <header className="study-hero">
+        <div className="study-hero-copy">
+          <p className="study-kicker">{theme?.label} / {project.category} / {project.status}</p>
+          <h1 ref={titleRef} tabIndex={-1}>{project.title}</h1><p className="study-headline">{headline}</p><p className="study-description">{project.description}</p>
+          <dl className="study-meta"><div><dt>Role</dt><dd>{role}</dd></div><div><dt>Period</dt><dd>{period}</dd></div></dl>
+          <div className="folio-tags">{project.tags.map(tag=><span key={tag}>{tag}</span>)}</div>
+        </div>
+        <ProjectArtwork id={project.id}/>
+      </header>
+      {metrics.length>0&&<dl className="study-metrics">{metrics.map(metric=><div key={metric.label}><dd>{metric.value}</dd><dt>{metric.label}</dt></div>)}</dl>}
+      <div className="study-workspace">
+        {active&&<section className="study-chapter" id={`chapter-${active.id}`} aria-labelledby={`${active.id}-heading`}>
+          <p className="study-kicker">Chapter {String(activeIndex+1).padStart(2,"0")} / {String(sections.length).padStart(2,"0")}</p>
+          <h2 id={`${active.id}-heading`} tabIndex={-1}>{active.title}</h2>
+          <div className="study-content space-y-5 leading-relaxed text-slate-300">{active.content}</div>
+          <div className="study-pagination">
+            {activeIndex>0?<Link to={{hash:`#${sections[activeIndex-1].id}`}}>← {sections[activeIndex-1].title}</Link>:<Link to="/projects">← Project archive</Link>}
+            {activeIndex<sections.length-1?<Link to={{hash:`#${sections[activeIndex+1].id}`}}>{sections[activeIndex+1].title} →</Link>:<Link to="/projects">Explore other projects →</Link>}
+          </div>
+        </section>}
       </div>
     </main>
-  );
+  </div>;
 }

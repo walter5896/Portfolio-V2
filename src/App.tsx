@@ -4,10 +4,12 @@ import {
   Route,
   useLocation,
   Navigate,
+  matchPath,
 } from "react-router-dom";
 import { useEffect } from "react";
 
 import Navbar from "./components/layout/Navbar";
+import { projects } from "./data/projects";
 
 import Home from "./pages/Home";
 import Projects from "./pages/Projects";
@@ -45,8 +47,9 @@ function ScrollToTop() {
 function AppLayout() {
   const location = useLocation();
 
-  const hideGlobalNavbar =
-    location.pathname.startsWith("/projects/celestial-comics");
+  const hideGlobalNavbar = projects.some(project =>
+    matchPath({ path: project.path, end: false }, location.pathname)
+  );
 
   return (
     <>
