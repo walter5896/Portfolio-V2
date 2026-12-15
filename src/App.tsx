@@ -10,6 +10,7 @@ import { lazy, Suspense, useEffect } from "react";
 
 import Navbar from "./components/layout/Navbar";
 import RouteLoading from "./components/layout/RouteLoading";
+import RouteCanonical from "./components/layout/RouteCanonical";
 import { projects } from "./data/projects";
 
 import Home from "./pages/Home";
@@ -57,6 +58,7 @@ function AppLayout() {
   return (
     <>
       <ScrollToTop />
+      <RouteCanonical />
 
       {!hideGlobalNavbar && <Navbar />}
 
