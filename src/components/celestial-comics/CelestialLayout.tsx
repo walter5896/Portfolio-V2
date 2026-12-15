@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { Suspense, useState } from "react";
+import RouteLoading from "../layout/RouteLoading";
 import { Rocket, Menu, X, ArrowLeft } from "lucide-react";
 import { NavLink, Link, Outlet } from "react-router-dom";
 
@@ -100,7 +101,9 @@ function CelestialLayout() {
       </header>
 
       <main>
-        <Outlet />
+        <Suspense fallback={<RouteLoading chapter />}>
+          <Outlet />
+        </Suspense>
       </main>
 
       <footer className="border-t border-purple-500/20 bg-slate-950/50 mt-20">
