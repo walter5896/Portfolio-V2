@@ -1,6 +1,6 @@
-import imgImage6 from "../../assets/pivotpointai/pivotpointai-business-model-canvas.png";
-import imgImage7 from "../../assets/pivotpointai/pivotpointai-mobile-screenshot.png";
-import imgImage8 from "../../assets/pivotpointai/pivotpointai-tablet-screenshot.png";
+import imgImage6 from "../../assets/pivotpointai/pivotpointai-business-model-canvas.webp";
+import imgImage7 from "../../assets/pivotpointai/pivotpointai-mobile-screenshot.webp";
+import imgImage8 from "../../assets/pivotpointai/pivotpointai-tablet-screenshot.webp";
 
 export default function BusinessModel() {
   return (

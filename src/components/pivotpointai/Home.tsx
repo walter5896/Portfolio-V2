@@ -1,4 +1,4 @@
-import imgImage1 from "../../assets/pivotpointai/pivotpointai-hero-desktop.png";
+import imgImage1 from "../../assets/pivotpointai/pivotpointai-hero-desktop.webp";
 
 export default function Home() {
   return (

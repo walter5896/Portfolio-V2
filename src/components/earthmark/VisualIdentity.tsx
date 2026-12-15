@@ -1,4 +1,4 @@
-import logo from "../../assets/earthmark/earthmark-logo.png";
+import logo from "../../assets/earthmark/earthmark-logo.webp";
 
 export default function VisualIdentity() {
   const colors = [

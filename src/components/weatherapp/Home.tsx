@@ -1,5 +1,5 @@
 import { ExternalLink, Code, Cloud } from "lucide-react";
-import imgImage1 from "../../assets/weatherapp/weatherapp-hero.png";
+import imgImage1 from "../../assets/weatherapp/weatherapp-hero.webp";
 
 export default function Home() {
   return (

@@ -1,4 +1,4 @@
-import imgHeroLarge from "../../assets/earthmark/earthmark-final-hero.png";
+import imgHeroLarge from "../../assets/earthmark/earthmark-final-hero.webp";
 
 export default function FinalOutcome() {
   return (

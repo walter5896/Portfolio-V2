@@ -1,7 +1,7 @@
 import { Lightbulb, Palette, Code2, Rocket, ArrowDown } from "lucide-react";
-import fetchLogicImage from "../../assets/weatherapp/weatherapp-fetch-logic.png";
-import persistenceLogicImage from "../../assets/weatherapp/weatherapp-persistence-logic.png";
-import domLogicImage from "../../assets/weatherapp/weatherapp-dom-logic.png";
+import fetchLogicImage from "../../assets/weatherapp/weatherapp-fetch-logic.webp";
+import persistenceLogicImage from "../../assets/weatherapp/weatherapp-persistence-logic.webp";
+import domLogicImage from "../../assets/weatherapp/weatherapp-dom-logic.webp";
 
 export default function Process() {
   const steps = [

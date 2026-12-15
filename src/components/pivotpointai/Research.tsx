@@ -1,5 +1,5 @@
-import imgImage4 from "../../assets/pivotpointai/pivotpointai-lead-form.png";
-import imgImage5 from "../../assets/pivotpointai/pivotpointai-survey-results.png";
+import imgImage4 from "../../assets/pivotpointai/pivotpointai-lead-form.webp";
+import imgImage5 from "../../assets/pivotpointai/pivotpointai-survey-results.webp";
 
 export default function Research() {
   return (

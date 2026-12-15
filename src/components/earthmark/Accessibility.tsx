@@ -1,4 +1,4 @@
-import transcriptImage from "../../assets/earthmark/earthmark-accessibility.png";
+import transcriptImage from "../../assets/earthmark/earthmark-accessibility.webp";
 
 function Accessibility() {
   return (

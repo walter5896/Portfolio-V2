@@ -1,5 +1,5 @@
 import { ArrowRight } from "lucide-react";
-import imgResponsiveArt from "../../assets/earthmark/earthmark-art-direction.png";
+import imgResponsiveArt from "../../assets/earthmark/earthmark-art-direction.webp";
 
 export default function DesignProcess() {
   return (

@@ -1,6 +1,6 @@
-import desktopMockup from "../../assets/earthmark/earthmark-desktop.png";
-import tabletMockup from "../../assets/earthmark/earthmark-tablet.png";
-import mobileMockup from "../../assets/earthmark/earthmark-mobile.png";
+import desktopMockup from "../../assets/earthmark/earthmark-desktop.webp";
+import tabletMockup from "../../assets/earthmark/earthmark-tablet.webp";
+import mobileMockup from "../../assets/earthmark/earthmark-mobile.webp";
 
 export default function Hero() {
   const tags = [

@@ -1,4 +1,4 @@
-import imgImage9 from "../../assets/pivotpointai/pivotpointai-live-site-qr.png";
+import imgImage9 from "../../assets/pivotpointai/pivotpointai-live-site-qr.webp";
 import starIcon from "../../assets/pivotpointai/pivotpointai-star.svg";
 
 export default function Conclusion() {

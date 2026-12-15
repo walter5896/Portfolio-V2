@@ -1,6 +1,6 @@
 import { AlertCircle, Target, Users, CheckCircle } from "lucide-react";
-import problemImage from "../../assets/weatherapp/weatherapp-problem.png";
-import objectivesImage from "../../assets/weatherapp/weatherapp-objectives.png";
+import problemImage from "../../assets/weatherapp/weatherapp-problem.webp";
+import objectivesImage from "../../assets/weatherapp/weatherapp-objectives.webp";
 
 export default function Overview() {
   const objectives = [
